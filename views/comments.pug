@@ -1,0 +1,78 @@
+extends layout
+
+block content
+  section.page-banner.banner-dark
+    .container
+      p.eyebrow Community Board
+      h1.page-title
+        span.script-brand Downtown Donuts
+        span.page-title-label &nbsp;Comments
+      p.banner-sub Read notes from fellow visitors or share your own thoughts below.
+
+  section.section-seasalt
+    .container.comments-layout
+      section.comment-form-card(aria-labelledby="post-comment-heading")
+        h2#post-comment-heading.section-heading Post a Comment
+
+        #comment-feedback.feedback-banner(
+          role="alert"
+          aria-live="polite"
+          class=errorMessage ? 'is-error' : successMessage ? 'is-success' : 'is-hidden'
+        )= errorMessage || successMessage || ''
+
+        form#comment-form(method="POST" action="/comments" novalidate)
+          .form-group
+            label.form-label(for="author_name") Your Name
+            input#author_name.form-input(
+              type="text"
+              name="author_name"
+              maxlength=maxAuthorLength
+              value=draftName
+              placeholder="e.g., Alex Rivera"
+              required
+              autocomplete="name"
+            )
+
+          .form-group
+            label.form-label(for="comment_text") Comment (up to #{maxCommentLength} characters)
+            textarea#comment_text.form-textarea(
+              name="comment_text"
+              rows="4"
+              maxlength=maxCommentLength
+              placeholder="Share what you enjoyed or ask a question..."
+              required
+            )= draftComment
+            .char-counter
+              span#char-count 0
+              span /#{maxCommentLength} characters
+
+          button#submit-comment-btn.btn.btn-dark(type="submit") Submit Comment
+
+      section.comments-feed-card(aria-labelledby="recent-comments-heading")
+        .feed-header
+          h2#recent-comments-heading.section-heading Recent Comments
+          span#comments-total.comments-count= `${totalComments} ${totalComments === 1 ? 'comment' : 'comments'}`
+
+        #comments-list.comments-list
+          if comments && comments.length > 0
+            each item in comments
+              article.comment-item
+                .comment-meta
+                  strong.comment-author= item.author_name
+                  time.comment-time(datetime=item.isoTime)= item.formattedTime
+                p.comment-body= item.comment_text
+          else
+            p#empty-comments-msg.empty-state No comments yet. Be the first to leave a note!
+
+        nav#pagination-nav.pagination-bar(aria-label="Comments Pagination")
+          if currentPage > 1
+            a.page-btn(href=`/comments?page=${currentPage - 1}` data-page=currentPage - 1) Previous
+          else
+            span.page-btn.is-disabled(aria-disabled="true") Previous
+
+          span#page-indicator.page-indicator= `Page ${currentPage} of ${totalPages}`
+
+          if currentPage < totalPages
+            a.page-btn(href=`/comments?page=${currentPage + 1}` data-page=currentPage + 1) Next
+          else
+            span.page-btn.is-disabled(aria-disabled="true") Next

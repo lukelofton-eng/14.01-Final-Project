@@ -1,0 +1,8 @@
+USE cs208demo;
+
+CREATE TABLE IF NOT EXISTS comments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    author_name VARCHAR(80) NOT NULL,
+    comment_text VARCHAR(600) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

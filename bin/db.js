@@ -1,49 +1,52 @@
-// db.js
-const mysql = require('mysql2'); // Or your chosen database driver
+const mysql = require('mysql2');
 
-let connection = null; // This variable is 'closed over'
+let connection = null;
 
 function createDbConnection() {
-    if (!connection) {
-        connection = mysql.createConnection({
-            host: 'localhost',
-            user: 'root',
-            password: '12345',
-            database: 'cs208demo'
-        });
+  if (!connection) {
+    connection = mysql.createConnection({
+      host: process.env.DB_HOST || 'localhost',
+      user: process.env.DB_USER || 'root',
+      password: process.env.DB_PASSWORD || '12345',
+      database: process.env.DB_NAME || 'cs208demo'
+    });
 
-        connection.connect(err => {
-            if (err) {
-                console.error('Error connecting to database:', err);
-                // Handle error appropriately, e.g., exit process
-            } else {
-                console.log('Database connected!');
-            }
-        });
-    }
-    console.log('Using existing database connection');
-    return connection;
+    connection.connect((err) => {
+      if (err) {
+        console.error('Error connecting to database:', err.message);
+        connection = null;
+      } else {
+        console.log('Database connected!');
+      }
+    });
+
+    connection.on('error', (err) => {
+      console.error('Database connection error:', err.message);
+      if (err.code === 'PROTOCOL_CONNECTION_LOST' || err.code === 'ECONNRESET') {
+        connection = null;
+      }
+    });
+  }
+
+  return connection;
 }
 
-// Middleware to attach the connection to the request object
 function dbMiddleware(req, res, next) {
-    req.db = createDbConnection();
-    console.log(`DB middleware id: ${req.db.threadId}, called at: ${Date.now()}`);
-    next();
+  req.db = createDbConnection();
+  next();
 }
 
-// Function to close the connection (for graceful shutdown)
 function closeDbConnection() {
-    if (connection) {
-        connection.end(err => {
-            if (err) {
-                console.error('Error closing database connection:', err);
-            } else {
-                console.log('Database connection closed.');
-                connection = null; // Reset connection
-            }
-        });
-    }
+  if (connection) {
+    connection.end((err) => {
+      if (err) {
+        console.error('Error closing database connection:', err.message);
+      } else {
+        console.log('Database connection closed.');
+      }
+      connection = null;
+    });
+  }
 }
 
 module.exports = { dbMiddleware, createDbConnection, closeDbConnection };

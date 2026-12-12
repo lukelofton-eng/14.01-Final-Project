@@ -1,7 +1,71 @@
 doctype html
-html
+html(lang="en")
   head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
     title= title
-    link(rel='stylesheet', href='/stylesheets/style.css')
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,400;1,400&display=swap")
+    link(rel="stylesheet" href="/stylesheets/style.css")
   body
-    block content
+    a.skip-link(href="#main-content") Skip to main content
+
+    header.site-header
+      .container.header-inner
+        a.brand-mark(href="/" aria-label="Downtown Donuts Since 1992 Home")
+          svg.logo-svg(viewBox="0 0 220 92" width="170" height="72" role="img" aria-hidden="true")
+            path(d="M32 62 A78 52 0 0 1 188 62" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round")
+            path(d="M74 62 A36 24 0 0 1 146 62" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round")
+            line(x1="56" y1="36" x2="66" y2="42" stroke="currentColor" stroke-width="3" stroke-linecap="round")
+            line(x1="92" y1="22" x2="94" y2="31" stroke="currentColor" stroke-width="3" stroke-linecap="round")
+            line(x1="128" y1="22" x2="125" y2="31" stroke="currentColor" stroke-width="3" stroke-linecap="round")
+            line(x1="162" y1="35" x2="153" y2="42" stroke="currentColor" stroke-width="3" stroke-linecap="round")
+            line(x1="46" y1="53" x2="56" y2="54" stroke="currentColor" stroke-width="3" stroke-linecap="round")
+            line(x1="164" y1="53" x2="174" y2="54" stroke="currentColor" stroke-width="3" stroke-linecap="round")
+          span.brand-title Downtown Donuts
+          span.brand-since Since 1992
+
+        button.nav-toggle(
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        )
+          span.nav-toggle-bar
+          span.nav-toggle-bar
+          span.nav-toggle-bar
+
+        nav#primary-nav.site-nav(aria-label="Primary Navigation")
+          ul.nav-list
+            li
+              a.nav-link(href="/" class=activePage === 'home' ? 'is-active' : undefined aria-current=activePage === 'home' ? 'page' : undefined) Home
+            li
+              a.nav-link(href="/menu" class=activePage === 'menu' ? 'is-active' : undefined aria-current=activePage === 'menu' ? 'page' : undefined) Menu
+            li
+              a.nav-link(href="/about" class=activePage === 'about' ? 'is-active' : undefined aria-current=activePage === 'about' ? 'page' : undefined) About Us
+            li
+              a.nav-link(href="/comments" class=activePage === 'comments' ? 'is-active' : undefined aria-current=activePage === 'comments' ? 'page' : undefined) Comments
+
+    main#main-content.site-main
+      block content
+
+    footer.site-footer
+      .container.footer-grid
+        .footer-brand
+          p.footer-title Downtown Donuts
+          p.footer-meta Family-Owned Since 1992
+          p.footer-meta 123 Main Street, Downtown
+          p.footer-meta (555) 867-5309
+        .footer-hours
+          h2.footer-heading Hours &amp; Catering
+          p.footer-meta Mon–Fri: 6AM–6PM
+          p.footer-meta Sat–Sun: 7AM–4PM
+          p.footer-meta Catering: catering@downtowndonuts.com
+        .footer-order
+          h2.footer-heading Order Online
+          .order-links
+            each link in orderingLinks
+              a.btn.btn-saffron-outline(href=link.url target="_blank" rel="noopener noreferrer")= link.name
+
+    script(src="/javascripts/main.js" defer)

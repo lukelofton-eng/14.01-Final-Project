@@ -1,23 +1,44 @@
 extends layout
 
 block content
-  h1= title
-  p Welcome to #{title}
-  ol
-  each val in todos
-    li
-      span= val.task + ' - '
-      if val.completed > 0
-        span Completed
-      else
-        span Not Completed
-      form(method='POST' action='/delete')
-        input(type='hidden', name='id', value=val.id)
-        button(type='submit') Delete
+  section.hero-section
+    .container.hero-grid
+      .hero-copy
+        p.eyebrow Open Daily &bull; Mon–Fri 6AM–6PM &bull; Sat–Sun 7AM–4PM
+        h1.hero-heading
+          span.script-brand Downtown Donuts
+          span.hero-subline Fresh morning donuts and locally roasted coffee.
+        p.hero-text
+          | Family-owned since 1992, we craft classic glazed rings, filled bars, and slow-steeped coffee for our downtown neighbors every morning.
+        .hero-actions
+          a.btn.btn-saffron(href="/menu") Explore Full Menu
+          a.btn.btn-seasalt-outline(href="/comments") Read &amp; Post Comments
+        .order-strip
+          span.order-label Order Online:
+          each link in orderingLinks
+            a.order-chip(href=link.url target="_blank" rel="noopener noreferrer")= link.name
 
-  hr
-  h2 Add a new task
-  form(method='POST' action='/create')
-    label(for='task') Task:
-    input(type='text', name='task', id='task', required)
-    button(type='submit') Create Task
+      .hero-card
+        h2.card-heading Morning Favorites
+        ul.featured-list
+          each donut in featuredDonuts
+            li.featured-item
+              .featured-top
+                span.featured-name= donut.name
+                span.featured-price= donut.price
+              p.featured-desc= donut.desc
+        a.text-link(href="/menu") See all 10 signature donuts &amp; coffee &rarr;
+
+  section.section-seasalt
+    .container
+      .two-col
+        article.info-panel
+          h2.section-heading Our Downtown Roots
+          p
+            | Since 1992, our counter on Main Street has welcomed early risers, commuters, and weekend families with warm pastries and straightforward hospitality.
+          a.btn.btn-dark(href="/about") About Our Story
+        article.info-panel
+          h2.section-heading Share Your Visit
+          p
+            | Tried our Maple Bacon Bar or morning Cold Brew? Leave a note for the neighborhood and read what fellow regulars are saying.
+          a.btn.btn-dark(href="/comments") Visit Comments Page

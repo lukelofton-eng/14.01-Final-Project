@@ -1,0 +1,84 @@
+extends layout
+
+block content
+  section.page-banner.banner-dark
+    .container
+      p.eyebrow Handcrafted Fresh Every Morning &bull; Locally Roasted Beans
+      h1.page-title
+        span.script-brand Downtown Donuts
+        span.page-title-label &nbsp;Menu
+      p.banner-sub
+        | Mon–Fri 6AM–6PM &bull; Sat–Sun 7AM–4PM &bull; 123 Main Street, Downtown
+      .order-strip
+        span.order-label Order Online:
+        each link in orderingLinks
+          a.order-chip(href=link.url target="_blank" rel="noopener noreferrer")= link.name
+
+  section.section-seasalt
+    .container
+      h2.section-heading Signature Donuts
+      p.section-intro Handcrafted fresh every morning.
+      .menu-grid
+        each donut in signatureDonuts
+          article.menu-card
+            .menu-card-header
+              h3.menu-item-name= donut.name
+              span.menu-price= donut.price
+            p.menu-item-desc= donut.desc
+
+      .callout-box.donut-holes-box
+        h3.menu-item-name Donut Holes — Mix and match flavors!
+        p Glazed, Chocolate, or Cinnamon Sugar &bull; Half Dozen: $4.50 &bull; Dozen: $7.99
+
+  section.section-dark
+    .container
+      h2.section-heading.text-light Coffee &amp; Espresso
+      p.section-intro.text-light Locally roasted beans, always fresh.
+      .table-wrap
+        table.menu-table
+          caption.sr-only Coffee and Espresso Prices by Size
+          thead
+            tr
+              th(scope="col") Drink
+              th(scope="col") SM
+              th(scope="col") MD
+              th(scope="col") LG
+          tbody
+            each item in coffeeItems
+              tr
+                th(scope="row")
+                  span.table-item-name= item.name
+                  span.table-item-desc= item.desc
+                td= item.sm
+                td= item.md
+                td= item.lg
+
+      .addons-panel
+        h3.addons-heading Add-Ons
+        ul.addons-list
+          each addon in drinkAddOns
+            li= addon
+
+  section.section-seasalt
+    .container
+      .two-col
+        section
+          h2.section-heading Other Drinks
+          ul.simple-menu-list
+            each drink in otherDrinks
+              li.simple-menu-row
+                span= drink.name
+                span.menu-price= drink.price
+
+        section
+          h2.section-heading Breakfast Bites
+          ul.simple-menu-list
+            each bite in breakfastBites
+              li.simple-menu-row
+                span= bite.name
+                span.menu-price= bite.price
+
+      .catering-banner
+        p
+          strong Catering available!
+          |  Call (555) 867-5309 or email catering@downtowndonuts.com.
